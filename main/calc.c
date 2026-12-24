@@ -54,20 +54,20 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
     if (IS_INT(a.flags) && IS_INT(b.flags)) {
         if (
             (op == '+')
-            && ((b.content.number_int > 0 && a.content.number_int > LLONG_MAX - b.content.number_int)
-            || (b.content.number_int < 0 && a.content.number_int < LLONG_MIN + llabs(b.content.number_int)))
+            && ((b.content.number_int > 0 && a.content.number_int > LONG_MAX - b.content.number_int)
+            || (b.content.number_int < 0 && a.content.number_int < LONG_MIN + llabs(b.content.number_int)))
         ) { isAnOverflow = 1; }
 
         else if (
             (op == '-')
-            && ((b.content.number_int > 0 && a.content.number_int < LLONG_MIN + b.content.number_int)
-            || (b.content.number_int < 0 && a.content.number_int > LLONG_MAX - b.content.number_int))
+            && ((b.content.number_int > 0 && a.content.number_int < LONG_MIN + b.content.number_int)
+            || (b.content.number_int < 0 && a.content.number_int > LONG_MAX - b.content.number_int))
         ) { isAnOverflow = 1; }
 
         else if (
             (op == '*' && b.content.number_int != 0)
-            && ((b.content.number_int > 0 && (a.content.number_int > LLONG_MAX / b.content.number_int || a.content.number_int < LLONG_MIN / b.content.number_int))
-            || (b.content.number_int < 0 && (a.content.number_int < LLONG_MAX / b.content.number_int || a.content.number_int > LLONG_MIN / b.content.number_int)))
+            && ((b.content.number_int > 0 && (a.content.number_int > LONG_MAX / b.content.number_int || a.content.number_int < LONG_MIN / b.content.number_int))
+            || (b.content.number_int < 0 && (a.content.number_int < LONG_MAX / b.content.number_int || a.content.number_int > LONG_MIN / b.content.number_int)))
         ) { isAnOverflow = 1; }
 
         else if (op == '^') {
@@ -80,7 +80,7 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
             else {
                 for (long long i = 0; i < b.content.number_int; i++) {
                     
-                    if (a.content.number_int != 0 && llabs(result) > LLONG_MAX / llabs(a.content.number_int)) {
+                    if (a.content.number_int != 0 && llabs(result) > LONG_MAX / llabs(a.content.number_int)) {
                         isAnOverflow = 1;
                         break;
                     }
@@ -93,14 +93,14 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
     else if (IS_INT(a.flags) && IS_FLOAT(b.flags)) {
         if (
             (op == '+' || op == '-')
-            && ((b.content.number_double > 0 && a.content.number_int > LLONG_MAX - b.content.number_double)
-            || (b.content.number_double < 0 && a.content.number_int < LLONG_MIN - b.content.number_double))
+            && ((b.content.number_double > 0 && a.content.number_int > LONG_MAX - b.content.number_double)
+            || (b.content.number_double < 0 && a.content.number_int < LONG_MIN - b.content.number_double))
         ) { isAnOverflow = 1; }
 
         else if (
             (op == '*' && b.content.number_double != 0)
-            && ((b.content.number_double > 0 && (a.content.number_int > LLONG_MAX / b.content.number_double || a.content.number_int < LLONG_MIN / b.content.number_double))
-            || (b.content.number_double < 0 && (a.content.number_int < LLONG_MAX / b.content.number_double || a.content.number_int > LLONG_MIN / b.content.number_double)))
+            && ((b.content.number_double > 0 && (a.content.number_int > LONG_MAX / b.content.number_double || a.content.number_int < LONG_MIN / b.content.number_double))
+            || (b.content.number_double < 0 && (a.content.number_int < LONG_MAX / b.content.number_double || a.content.number_int > LONG_MIN / b.content.number_double)))
         ) { isAnOverflow = 1; }
 
         else if (op == '^') {
@@ -113,7 +113,7 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
             else {
                 for (long long i = 0; i < b.content.number_double; i++) {
 
-                    if (a.content.number_int != 0 && llabs(result) > LLONG_MAX / llabs(a.content.number_int)) {
+                    if (a.content.number_int != 0 && llabs(result) > LONG_MAX / llabs(a.content.number_int)) {
                         isAnOverflow = 1;
                         break;
                     }
@@ -126,14 +126,14 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
     else if (IS_FLOAT(a.flags) && IS_INT(b.flags)) {
         if (
             (op == '+' || op == '-')
-            && ((b.content.number_int > 0 && a.content.number_double > LLONG_MAX - b.content.number_int)
-            || (b.content.number_int < 0 && a.content.number_double < LLONG_MIN - b.content.number_int))
+            && ((b.content.number_int > 0 && a.content.number_double > LONG_MAX - b.content.number_int)
+            || (b.content.number_int < 0 && a.content.number_double < LONG_MIN - b.content.number_int))
         ) { isAnOverflow = 1; }
 
         else if (op == '*' && b.content.number_int != -1 && b.content.number_int != 0) {
             if (
-                (b.content.number_int > 0 && (a.content.number_double > LLONG_MAX / b.content.number_int || a.content.number_double < LLONG_MIN / b.content.number_int))
-                || (b.content.number_int < 0 && (a.content.number_double < LLONG_MAX / b.content.number_int || a.content.number_double > LLONG_MIN / b.content.number_int))
+                (b.content.number_int > 0 && (a.content.number_double > LONG_MAX / b.content.number_int || a.content.number_double < LONG_MIN / b.content.number_int))
+                || (b.content.number_int < 0 && (a.content.number_double < LONG_MAX / b.content.number_int || a.content.number_double > LONG_MIN / b.content.number_int))
             ) { isAnOverflow = 1; }
         }
 
@@ -147,7 +147,7 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
             else {
                 for (long long i = 0; i < b.content.number_int; i++) {
 
-                    if (a.content.number_double != 0 && llabs(result) > LLONG_MAX / llabs(a.content.number_double)) {
+                    if (a.content.number_double != 0 && llabs(result) > LONG_MAX / llabs(a.content.number_double)) {
                         isAnOverflow = 1;
                         break;
                     }
@@ -160,14 +160,14 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
     else { // IS_FLOAT(a.flags) && IS_FLOAT(b.flags)
         if (
             (op == '+' || op == '-')
-            && ((b.content.number_double > 0 && a.content.number_double > LLONG_MAX - b.content.number_double)
-            || (b.content.number_double < 0 && a.content.number_double < LLONG_MIN - b.content.number_double))
+            && ((b.content.number_double > 0 && a.content.number_double > LONG_MAX - b.content.number_double)
+            || (b.content.number_double < 0 && a.content.number_double < LONG_MIN - b.content.number_double))
         ) { isAnOverflow = 1; }
 
         else if (
             (op == '*' && b.content.number_double != 0)
-            && ((b.content.number_double > 0 && (a.content.number_double > LLONG_MAX / b.content.number_double || a.content.number_double < LLONG_MIN / b.content.number_double))
-            || (b.content.number_double < 0 && (a.content.number_double < LLONG_MAX / b.content.number_double || a.content.number_double > LLONG_MIN / b.content.number_double)))
+            && ((b.content.number_double > 0 && (a.content.number_double > LONG_MAX / b.content.number_double || a.content.number_double < LONG_MIN / b.content.number_double))
+            || (b.content.number_double < 0 && (a.content.number_double < LONG_MAX / b.content.number_double || a.content.number_double > LONG_MIN / b.content.number_double)))
         ) { isAnOverflow = 1; }
 
         else if (op == '^') {
@@ -180,7 +180,7 @@ char overflowError(EXPRESSION_ELEMENT a, EXPRESSION_ELEMENT b, char op) {
             else {
                 for (long long i = 0; i < b.content.number_double; i++) {
 
-                    if (a.content.number_double != 0 && llabs(result) > LLONG_MAX / llabs(a.content.number_double)) {
+                    if (a.content.number_double != 0 && llabs(result) > LONG_MAX / llabs(a.content.number_double)) {
                         isAnOverflow = 1;
                         break;
                     }
@@ -256,7 +256,7 @@ EXPRESSION_ELEMENT operateTwoElements(EXPRESSION_ELEMENT firstElement, EXPRESSIO
                 operateTwoElementsResult.content.symbol_char = overflowCodeError;
                 break;
             }
-            operateTwoElementsResult.content.number_int = powl(firstElement.content.number_int, secondElement.content.number_int);
+            operateTwoElementsResult.content.number_int = pow(firstElement.content.number_int, secondElement.content.number_int);
             break;
 
         default:
@@ -302,7 +302,7 @@ EXPRESSION_ELEMENT operateTwoElements(EXPRESSION_ELEMENT firstElement, EXPRESSIO
                 operateTwoElementsResult.content.symbol_char = overflowCodeError;
                 break;
             }
-            operateTwoElementsResult.content.number_double = powl(firstElement.content.number_int, secondElement.content.number_double);
+            operateTwoElementsResult.content.number_double = pow(firstElement.content.number_int, secondElement.content.number_double);
             break;
         default:
             break;
@@ -347,7 +347,7 @@ EXPRESSION_ELEMENT operateTwoElements(EXPRESSION_ELEMENT firstElement, EXPRESSIO
                 operateTwoElementsResult.content.symbol_char = overflowCodeError;
                 break;
             }
-            operateTwoElementsResult.content.number_double = powl(firstElement.content.number_double, secondElement.content.number_int);
+            operateTwoElementsResult.content.number_double = pow(firstElement.content.number_double, secondElement.content.number_int);
             break;
         default:
             break;
@@ -392,7 +392,7 @@ EXPRESSION_ELEMENT operateTwoElements(EXPRESSION_ELEMENT firstElement, EXPRESSIO
                 operateTwoElementsResult.content.symbol_char = overflowCodeError;
                 break;
             }
-            operateTwoElementsResult.content.number_double = powl(firstElement.content.number_double, secondElement.content.number_double);
+            operateTwoElementsResult.content.number_double = pow(firstElement.content.number_double, secondElement.content.number_double);
             break;
         default:
             break;
@@ -605,7 +605,7 @@ ELEMENT_LIST transformCharToStruct(char exp[]) {
                 if(IS_FLOAT(number.flags))
                     number.content.number_double = atof(currentNumber);
                 else
-                    number.content.number_int = atoll(currentNumber);
+                    number.content.number_int = atol(currentNumber);
 
                 elementList.size++;
                 elementList.RPNExpSize++;
@@ -751,27 +751,53 @@ char* getErrorMessage(char errorCode) {
 }
 
 char* getResultString(EXPRESSION_ELEMENT result) {
-    int length;
+    char tmp[48];
 
-    if (IS_FLOAT(result.flags))
-        length = snprintf(NULL, 0, "%f", result.content.number_double);
-    else
-        length = snprintf(NULL, 0, "%lli", result.content.number_int);
+    if (IS_FLOAT(result.flags)) {
+        #ifdef __AVR__
+            dtostrf(result.content.number_double, 1, 4, tmp);
+        #else
+            snprintf(tmp, sizeof tmp, "%f", result.content.number_double);
+        #endif
+    } else {
+        snprintf(tmp, sizeof tmp, "%li", result.content.number_int);
+    }
 
-    char *resultString = malloc(length + 1);
-
-    if (IS_FLOAT(result.flags))
-        snprintf(resultString, length + 1, "%f", result.content.number_double);
-    else
-        snprintf(resultString, length + 1, "%lli", result.content.number_int);
+    char *resultString = malloc(strlen(tmp) + 1);
+    if (resultString == NULL)
+        return NULL;
+    strcpy(resultString, tmp);
 
     for (int i = 0; resultString[i] != '\0'; i++) {
         if (resultString[i] == '.')
             resultString[i] = ',';
     }
-    
+
     return resultString;
 }
+
+// char* getResultString(EXPRESSION_ELEMENT result) {
+//     int length;
+
+//     if (IS_FLOAT(result.flags))
+//         length = snprintf(NULL, 0, "%f", result.content.number_double);
+//     else
+//         length = snprintf(NULL, 0, "%li", result.content.number_int);
+
+//     char *resultString = malloc(length + 1);
+
+//     if (IS_FLOAT(result.flags))
+//         snprintf(resultString, length + 1, "%f", result.content.number_double);
+//     else
+//         snprintf(resultString, length + 1, "%li", result.content.number_int);
+
+//     for (int i = 0; resultString[i] != '\0'; i++) {
+//         if (resultString[i] == '.')
+//             resultString[i] = ',';
+//     }
+    
+//     return resultString;
+// }
 
 // FUNÇÃO PRINCIPAL PÚBLICA
 void calculate(char input[], EXPRESSION_ELEMENT *output) {

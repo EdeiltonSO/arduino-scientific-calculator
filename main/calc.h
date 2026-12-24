@@ -4,9 +4,17 @@
 #include "defines.h"
 #include "structures.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 char* getErrorMessage(char);
 char* getResultString(EXPRESSION_ELEMENT);
 void calculate(char[], EXPRESSION_ELEMENT *);
+
+#ifdef __cplusplus
+}
+#endif
 
 // FUNÇÕES PRIVADAS:
 // char hasSyntaxError(char[]);

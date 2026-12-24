@@ -6,7 +6,7 @@ typedef struct {
     union {
         char symbol_char;
         double number_double;
-        long long int number_int;
+        long int number_int;
     } content;
 } EXPRESSION_ELEMENT;
 
