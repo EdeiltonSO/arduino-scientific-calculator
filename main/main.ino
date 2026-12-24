@@ -63,54 +63,6 @@ void setup() {
     }
 
     Serial.println("--- teclado inicializado ---");
-
-    // pinMode(NUMERO, INPUT_PULLUP);
-    // pinMode(OPERACAO, INPUT_PULLUP);
-    // pinMode(IGUAL, INPUT_PULLUP);
-
-    // simulando a digitação da expressão
-    // appendChar('9');
-    // Serial.println(input);
-
-    // simulando o pressionamento de "="
-    // EXPRESSION_ELEMENT output;
-    // calculate(input, &output);
-
-    // if (IS_ERROR(output.flags)) {
-    //   Serial.println("yes");
-    //   Serial.println(getErrorMessage(output.content.symbol_char));
-    // } else {
-    //   Serial.println("no");
-    //   Serial.println(getResultString(output));
-    // }
-
-    // char input[] = "1+1";
-    // EXPRESSION_ELEMENT output;
-    
-    // // --------------------------------------------------------
-
-    // calculate(input, &output);
-
-    // // --------------------------------------------------------
-
-    // outputString = IS_ERROR(output.flags)
-    //     ? getErrorMessage(output.content.symbol_char)
-    //     : getResultString(output);
-
-
-	// Serial.begin(9600); // ?
-
-    // if (IS_ERROR(output.flags))
-    // {
-    //   Serial.println(outputString);
-	//   delay(3000);
-	//   Serial.println(input);
-    // }
-	// else {
-	// 	Serial.println(outputString);
-	// }
-
-    // // --------------------------------------------------------
 }
 
 void loop() {
